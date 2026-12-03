@@ -1,0 +1,24 @@
+{
+  "include": [
+    "app/**/*",
+    "registry/**/*",
+    "scripts/**/*",
+    ".storybook/**/*",
+    ".react-router/types/**/*",
+    "*.ts"
+  ],
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "rootDirs": [".", "./.react-router/types"],
+    "paths": { "@/*": ["./app/*"] }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "gebcn",
+  "homepage": "https://github.com/geb-algebra/gebcn",
+  "items": [
+    {
+      "name": "geb-theme",
+      "type": "registry:theme",
+      "title": "Geb Theme",
+      "description": "A shadcn/ui theme with amber surfaces and navy text in light mode, and navy surfaces and amber text in dark mode.",
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Ubuntu\", \"Noto Sans JP\", ui-sans-serif, system-ui, sans-serif"
+        },
+        "light": {
+          "background": "oklch(.975 .012 65.22)",
+          "foreground": "oklch(.25 .0541 236.36)",
+          "card": "oklch(.990 .012 65.22)",
+          "card-foreground": "oklch(.25 .0541 236.36)",
+          "popover": "oklch(.995 .003 65.22)",
+          "popover-foreground": "oklch(.25 .0541 236.36)",
+          "primary": "oklch(.4 .0821 236.36)",
+          "primary-foreground": "oklch(.985 .008 65.22)",
+          "secondary": "oklch(.935 .029 65.22)",
+          "secondary-foreground": "oklch(.30 .055 236.36)",
+          "muted": "oklch(.953 .02 65.22)",
+          "muted-foreground": "oklch(.47 .045 236.36)",
+          "accent": "oklch(.90 .065 65.22)",
+          "accent-foreground": "oklch(.28 .055 236.36)",
+          "destructive": "oklch(.52 .19 27)",
+          "destructive-foreground": "oklch(.985 .008 65.22)",
+          "border": "oklch(.89 .033 65.22)",
+          "input": "oklch(.82 .055 65.22)",
+          "ring": "oklch(.54 .09 236.36)",
+          "chart-1": "oklch(.35 .06 236.36)",
+          "chart-2": "oklch(.45 .075 236.36)",
+          "chart-3": "oklch(.55 .09 236.36)",
+          "chart-4": "oklch(.74 .09 65.22)",
+          "chart-5": "oklch(.8344 .1212 65.22)",
+          "sidebar": "oklch(.990 .012 65.22)",
+          "sidebar-foreground": "oklch(.25 .0541 236.36)",
+          "sidebar-primary": "oklch(.25 .0541 236.36)",
+          "sidebar-primary-foreground": "oklch(.985 .008 65.22)",
+          "sidebar-accent": "oklch(.90 .065 65.22)",
+          "sidebar-accent-foreground": "oklch(.28 .055 236.36)",
+          "sidebar-border": "oklch(.89 .033 65.22)",
+          "sidebar-ring": "oklch(.54 .09 236.36)",
+          "radius": "0.875rem"
+        },
+        "dark": {
+          "background": "oklch(.25 .04 236.36)",
+          "foreground": "oklch(.95 .02 65.22)",
+          "card": "oklch(.215 .035 236.36)",
+          "card-foreground": "oklch(.95 .02 65.22)",
+          "popover": "oklch(.18 .03 236.36)",
+          "popover-foreground": "oklch(.95 .02 65.22)",
+          "primary": "oklch(.8344 .1212 65.22)",
+          "primary-foreground": "oklch(.20 .045 236.36)",
+          "secondary": "oklch(.29 .045 236.36)",
+          "secondary-foreground": "oklch(.95 .02 65.22)",
+          "muted": "oklch(.26 .035 236.36)",
+          "muted-foreground": "oklch(.79 .046 65.22)",
+          "accent": "oklch(.4 .0821 236.36)",
+          "accent-foreground": "oklch(.97 .012 65.22)",
+          "destructive": "oklch(.72 .15 27)",
+          "destructive-foreground": "oklch(.19 .04 236.36)",
+          "border": "oklch(.34 .04 236.36)",
+          "input": "oklch(.48 .04 236.36)",
+          "ring": "oklch(.8344 .1212 65.22)",
+          "chart-1": "oklch(.92 .05 65.22)",
+          "chart-2": "oklch(.8344 .1212 65.22)",
+          "chart-3": "oklch(.73 .10 236.36)",
+          "chart-4": "oklch(.65 .105 236.36)",
+          "chart-5": "oklch(.56 .095 236.36)",
+          "sidebar": "oklch(.215 .035 236.36)",
+          "sidebar-foreground": "oklch(.95 .02 65.22)",
+          "sidebar-primary": "oklch(.8344 .1212 65.22)",
+          "sidebar-primary-foreground": "oklch(.20 .045 236.36)",
+          "sidebar-accent": "oklch(.4 .0821 236.36)",
+          "sidebar-accent-foreground": "oklch(.97 .012 65.22)",
+          "sidebar-border": "oklch(.34 .04 236.36)",
+          "sidebar-ring": "oklch(.8344 .1212 65.22)"
+        }
+      },
+      "css": {
+        "@import url(\"https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Ubuntu:wght@400;500;700&display=swap\")": {},
+        "@layer base": {
+          "*": {
+            "scrollbar-width": "thin",
+            "scrollbar-color": "var(--input) transparent"
+          },
+          "html": {
+            "font-family": "var(--font-sans)"
+          }
+        }
+      }
+    },
+    {
+      "name": "shake-field",
+      "type": "registry:item",
+      "title": "Shake Field",
+      "description": "Adds a short horizontal shake to invalid inputs and textareas in shadcn/ui Field.",
+      "registryDependencies": [
+        "field"
+      ],
+      "css": {
+        "@keyframes geb-field-shake": {
+          "0%, 100%": {
+            "translate": "0"
+          },
+          "20%": {
+            "translate": "-4px"
+          },
+          "40%": {
+            "translate": "4px"
+          },
+          "60%": {
+            "translate": "-2px"
+          },
+          "80%": {
+            "translate": "2px"
+          }
+        },
+        "@layer base": {
+          "@media (prefers-reduced-motion: no-preference)": {
+            "[data-slot='field'][data-invalid='true'] :is(input, textarea)[aria-invalid='true']": {
+              "animation": "geb-field-shake 250ms ease-out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input based on the shadcn/ui Base Vega implementation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
