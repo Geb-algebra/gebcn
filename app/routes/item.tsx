@@ -7,6 +7,7 @@ import { installCommand, items, repository } from "../lib/catalog";
 import {
   descriptions,
   ButtonPreview,
+  EditablePreview,
   InputPreview,
   SelectPreview,
   ShakePreview,
@@ -81,6 +82,17 @@ const examples: Record<string, { Preview: React.ComponentType; usage: string; no
     <SelectItem value="apple">りんご</SelectItem>
   </SelectContent>
 </Select>`,
+  },
+  editable: {
+    Preview: EditablePreview,
+    note: "クリックまたは Tab キーで編集を始められます。Enter キーまたはフォーカス移動で確定し、Esc キーで取り消せます。className で表示時と編集中のフォントサイズ、太さ、色などをまとめて変更できます。",
+    usage: `import { Editable } from "@/components/ui/editable"
+
+<Editable
+  label="プロジェクト名"
+  defaultValue="プロジェクト名"
+  className="text-2xl font-bold tracking-tight text-primary"
+/>`,
   },
   switch: {
     Preview: SwitchPreview,

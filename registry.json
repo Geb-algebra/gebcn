@@ -203,6 +203,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "editable",
+      "type": "registry:ui",
+      "title": "Editable",
+      "description": "Inline text editing powered by Ark UI Editable.",
+      "dependencies": [
+        "@ark-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/editable.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

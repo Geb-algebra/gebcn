@@ -12,6 +12,7 @@
     "format": "oxfmt"
   },
   "dependencies": {
+    "@ark-ui/react": "^5.40.1",
     "@base-ui/react": "^1.0.0",
     "@react-router/node": "^7.9.0",
     "class-variance-authority": "^0.7.1",
