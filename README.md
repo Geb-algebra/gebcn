@@ -51,6 +51,14 @@ bunx shadcn@latest add geb-algebra/gebcn/shake-field
 bunx shadcn@latest add geb-algebra/gebcn/input
 ```
 
+## Button・Textarea・Select・Switch
+
+shadcn/ui の Base Vega 版を個別のアイテムとして導入できます。
+
+```sh
+bunx shadcn@latest add geb-algebra/gebcn/button geb-algebra/gebcn/textarea geb-algebra/gebcn/select geb-algebra/gebcn/switch
+```
+
 追加時の手順は [レジストリの運用](docs/design/registry.md) を参照してください。
 
 ## ドキュメントサイトの開発
@@ -62,4 +70,4 @@ bun run dev
 
 `bun run build` で公開用の静的ファイルを `build/client` に生成します。`bun run preview` で確認できます。
 サイトの配色と書体は `registry.json` の Geb Theme から取得します。
-`bun run storybook` で配布元 Input の各状態を確認できます。
+各コンポーネントのページで、バリアントやサイズ、無効・エラー状態の操作例を確認できます。

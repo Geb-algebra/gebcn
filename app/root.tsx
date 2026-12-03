@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
   isRouteErrorResponse,
 } from "react-router";
+import { Switch } from "../registry/ui/switch";
 import type { Route } from "./+types/root";
 import { items, repository } from "./lib/catalog";
 import styles from "./site.module.css";
@@ -47,14 +48,12 @@ export default function App() {
             gebcn
           </NavLink>
           <div className={styles.headerActions}>
-            <button
-              type="button"
-              aria-pressed={dark}
-              onClick={() => setDark((current) => !current)}
-              className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
-            >
-              ダークモード
-            </button>
+            <div className={styles.themeControl}>
+              <label htmlFor="dark-mode" className="text-sm font-medium">
+                ダークモード
+              </label>
+              <Switch id="dark-mode" checked={dark} onCheckedChange={setDark} />
+            </div>
             <a
               href={repository}
               className="text-sm font-medium text-muted-foreground hover:text-primary"

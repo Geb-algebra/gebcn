@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { data } from "react-router";
 import { z } from "zod";
+import { Button } from "../../registry/ui/button";
 import type { Route } from "./+types/item";
 import { installCommand, items, repository } from "../lib/catalog";
-import { descriptions, InputPreview, ShakePreview, ThemePreview } from "../lib/examples";
+import {
+  descriptions,
+  ButtonPreview,
+  InputPreview,
+  SelectPreview,
+  ShakePreview,
+  SwitchPreview,
+  TextareaPreview,
+  ThemePreview,
+} from "../lib/examples";
 import styles from "../site.module.css";
 
 const itemName = z.string().min(1);
@@ -12,7 +22,12 @@ export function loader({ params }: Route.LoaderArgs) {
   const name = itemName.safeParse(params.name);
   const item = name.success && items.find((candidate) => candidate.name === name.data);
   if (!item) throw data(null, { status: 404 });
-  return { name: item.name, title: item.title, description: item.description };
+  return {
+    name: item.name,
+    title: item.title,
+    description: item.description,
+    source: "files" in item ? item.files?.[0]?.path : undefined,
+  };
 }
 
 export function meta({ data: item }: Route.MetaArgs) {
@@ -38,10 +53,47 @@ const examples: Record<string, { Preview: React.ComponentType; usage: string; no
     usage:
       'import { Input } from "@/components/ui/input"\n\n<label htmlFor="name">名前</label>\n<Input id="name" placeholder="名前を入力" />',
   },
+  button: {
+    Preview: ButtonPreview,
+    note: "variant で外観、size で大きさを指定します。",
+    usage: `import { Button } from "@/components/ui/button"
+
+<Button variant="outline" size="sm">保存</Button>`,
+  },
+  textarea: {
+    Preview: TextareaPreview,
+    note: "Textarea は標準の textarea 属性を受け取ります。",
+    usage: `import { Textarea } from "@/components/ui/textarea"
+
+<label htmlFor="memo">メモ</label>
+<Textarea id="memo" placeholder="メモを入力" />`,
+  },
+  select: {
+    Preview: SelectPreview,
+    note: "items に値とラベルを渡し、SelectItem の value に対応する値を指定します。",
+    usage: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+<Select items={[{ value: "apple", label: "りんご" }]}>
+  <SelectTrigger aria-label="果物">
+    <SelectValue placeholder="果物を選択" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="apple">りんご</SelectItem>
+  </SelectContent>
+</Select>`,
+  },
+  switch: {
+    Preview: SwitchPreview,
+    note: "defaultChecked で初期状態を指定します。",
+    usage: `import { Switch } from "@/components/ui/switch"
+
+<label htmlFor="notifications">通知</label>
+<Switch id="notifications" defaultChecked />`,
+  },
 };
 
 export default function Item({ loaderData }: Route.ComponentProps) {
-  const { name, title, description } = loaderData;
+  const { name, title, description, source } = loaderData;
   const example = examples[name];
   const Preview = example?.Preview;
 
@@ -55,7 +107,7 @@ export default function Item({ loaderData }: Route.ComponentProps) {
         <section className={styles.section}>
           <h2 className="text-lg font-bold">プレビュー</h2>
           <div className="rounded-lg border border-border bg-card text-card-foreground shadow-xs">
-            <Preview />
+            <Preview key={name} />
           </div>
         </section>
       )}
@@ -74,11 +126,7 @@ export default function Item({ loaderData }: Route.ComponentProps) {
       )}
       <a
         className="w-fit text-sm underline underline-offset-4"
-        href={
-          name === "input"
-            ? `${repository}/blob/HEAD/registry/ui/input.tsx`
-            : `${repository}/blob/HEAD/registry.json`
-        }
+        href={`${repository}/blob/HEAD/${source ?? "registry.json"}`}
       >
         配布元を GitHub で見る ↗
       </a>
@@ -94,9 +142,10 @@ function InstallCommand({ command }: { command: string }) {
         <pre className={`${styles.code} text-sm`}>
           <code>{command}</code>
         </pre>
-        <button
+        <Button
           type="button"
-          className="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-accent"
+          variant="outline"
+          size="sm"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(command);
@@ -107,7 +156,7 @@ function InstallCommand({ command }: { command: string }) {
           }}
         >
           コピー
-        </button>
+        </Button>
       </div>
       <span role="status" className="text-sm text-muted-foreground">
         {status}

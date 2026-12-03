@@ -11,10 +11,15 @@
   justify-content: space-between;
 }
 
-.headerActions {
+.headerActions,
+.themeControl {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+.themeControl {
+  gap: 0.5rem;
 }
 
 .shell {
@@ -117,4 +122,18 @@
     display: flex;
     flex-wrap: wrap;
   }
+}
+
+.iconExample {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: center;
+}
+
+.switchExample {
+  display: grid;
+  grid-template-columns: 2.5rem auto;
+  justify-items: start;
+  align-items: center;
+  gap: 0.5rem;
 }
