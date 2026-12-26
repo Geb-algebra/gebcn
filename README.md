@@ -61,6 +61,24 @@ bunx shadcn@latest add geb-algebra/gebcn/button geb-algebra/gebcn/textarea geb-a
 
 追加時の手順は [レジストリの運用](docs/design/registry.md) を参照してください。
 
+## インライン編集
+
+最初の子要素に `Input` または `Textarea` を置きます。初期値やラベルは `Editable` に指定します。`EditableIndicator` を続けて置くと、欄の右側に編集・確定・キャンセルのボタンが表示されます。
+
+```sh
+bunx shadcn@latest add geb-algebra/gebcn/editable geb-algebra/gebcn/input
+```
+
+```tsx
+import { Editable, EditableIndicator } from "@/components/ui/editable"
+import { Input } from "@/components/ui/input"
+
+<Editable label="名前" defaultValue="山田">
+  <Input />
+  <EditableIndicator />
+</Editable>
+```
+
 ## ドキュメントサイトの開発
 
 ```sh

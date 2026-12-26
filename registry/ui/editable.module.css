@@ -1,0 +1,27 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.375rem;
+}
+
+.field {
+  min-width: 0;
+}
+
+.preview {
+  display: block;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preview[hidden] {
+  display: none;
+}
+
+.actions {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+}

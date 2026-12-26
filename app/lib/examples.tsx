@@ -1,6 +1,6 @@
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { Editable } from "../../registry/ui/editable";
+import { Editable, EditableIndicator } from "../../registry/ui/editable";
 import { Button } from "../../registry/ui/button";
 import {
   Select,
@@ -24,7 +24,7 @@ export const descriptions: Record<string, string> = {
   button: "操作を実行するボタン。用途に合わせて外観とサイズを選べます。",
   textarea: "複数行のテキストを入力する欄。",
   select: "候補を開いて項目を選ぶ入力欄。",
-  editable: "表示中のテキストをその場で編集できます。",
+  editable: "Input や Textarea を子要素として組み合わせるインライン編集。",
   switch: "設定のオンとオフを切り替えるスイッチ。",
 };
 
@@ -268,18 +268,14 @@ export function SwitchPreview() {
 export function EditablePreview() {
   return (
     <div className={styles.demo}>
-      <Editable
-        label="プロジェクト名"
-        defaultValue="プロジェクト名"
-        className="text-2xl font-bold tracking-tight text-primary"
-      />
-      <Editable
-        label="説明"
-        defaultValue="プロジェクトの説明"
-        className="text-sm italic text-muted-foreground"
-      />
-      <Editable label="メモ" placeholder="メモを入力" />
-      <Editable label="状態" defaultValue="編集できません" disabled />
+      <Editable label="名前" defaultValue="山田">
+        <Input />
+        <EditableIndicator />
+      </Editable>
+      <Editable label="メモ" defaultValue={"原稿を確認する\n金曜日までに返信する"}>
+        <Textarea rows={3} />
+        <EditableIndicator />
+      </Editable>
     </div>
   );
 }

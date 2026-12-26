@@ -208,15 +208,12 @@
       "name": "editable",
       "type": "registry:ui",
       "title": "Editable",
-      "description": "Inline text editing powered by Ark UI Editable.",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "description": "Inline editing with an input or textarea supplied as a child.",
+      "registryDependencies": ["geb-algebra/gebcn/button"],
+      "dependencies": ["@ark-ui/react", "lucide-react"],
       "files": [
-        {
-          "path": "registry/ui/editable.tsx",
-          "type": "registry:ui"
-        }
+        { "path": "registry/ui/editable.tsx", "type": "registry:ui" },
+        { "path": "registry/ui/editable.module.css", "type": "registry:ui" }
       ]
     }
   ]

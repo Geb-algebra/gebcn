@@ -85,14 +85,14 @@ const examples: Record<string, { Preview: React.ComponentType; usage: string; no
   },
   editable: {
     Preview: EditablePreview,
-    note: "クリックまたは Tab キーで編集を始められます。Enter キーまたはフォーカス移動で確定し、Esc キーで取り消せます。className で表示時と編集中のフォントサイズ、太さ、色などをまとめて変更できます。",
-    usage: `import { Editable } from "@/components/ui/editable"
+    note: "最初の子要素に Input または Textarea を置きます。値とラベルは Editable に指定します。EditableIndicator を続けて置くと、欄外に操作ボタンが表示されます。",
+    usage: `import { Editable, EditableIndicator } from "@/components/ui/editable"
+import { Input } from "@/components/ui/input"
 
-<Editable
-  label="プロジェクト名"
-  defaultValue="プロジェクト名"
-  className="text-2xl font-bold tracking-tight text-primary"
-/>`,
+<Editable label="名前" defaultValue="山田">
+  <Input />
+  <EditableIndicator />
+</Editable>`,
   },
   switch: {
     Preview: SwitchPreview,
